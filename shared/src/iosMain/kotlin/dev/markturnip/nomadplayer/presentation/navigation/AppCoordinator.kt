@@ -1,0 +1,56 @@
+@file:OptIn(ExperimentalForeignApi::class)
+
+package dev.markturnip.nomadplayer.presentation.navigation
+
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.viewinterop.UIKitViewController
+import androidx.compose.ui.window.ComposeUIViewController
+import dev.markturnip.nomadplayer.presentation.main.MainScreen
+import dev.markturnip.nomadplayer.presentation.playback.PlaybackScreen
+import dev.markturnip.nomadplayer.presentation.theme.NomadTheme
+import kotlinx.cinterop.ExperimentalForeignApi
+import platform.UIKit.UINavigationController
+
+actual class AppCoordinator(
+    private val navigationController: UINavigationController
+) {
+    actual constructor() : this(UINavigationController()) {
+        setupNavigationController()
+    }
+
+    private fun setupNavigationController() {
+        val mainVC = ComposeUIViewController {
+            NomadTheme {
+                MainScreen(onPlayStream = ::navigateToPlayback)
+            }
+        }
+        navigationController.setViewControllers(listOf(mainVC), animated = false)
+        applyBarAppearance(navigationController.navigationBar)
+    }
+
+    @Composable
+    actual fun Content() {
+        UIKitViewController(
+            factory = { navigationController },
+            modifier = Modifier.fillMaxSize()
+        )
+    }
+
+    actual fun navigateToPlayback() {
+        val playbackVC = ComposeUIViewController {
+            NomadTheme {
+                PlaybackScreen(
+                    onBack = ::navigateBack,
+                    showTopBar = false
+                )
+            }
+        }
+        navigationController.pushViewController(playbackVC, animated = true)
+    }
+
+    actual fun navigateBack() {
+        navigationController.popViewControllerAnimated(animated = true)
+    }
+}
