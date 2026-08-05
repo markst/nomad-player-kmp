@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nomad Player</string>
+
+    <string name="action_fetch_stream">Fetch Stream</string>
+    <string name="action_play_stream">Play Stream</string>
+
+    <string name="stream_url_placeholder">Stream URL: —</string>
+    <string name="stream_url">Stream URL: %1$s</string>
+    <string name="error_with_message">Error: %1$s</string>
+    <string name="error_fetch_stream_failed">Failed to fetch stream</string>
+
+    <string name="playback_title_fallback">Playback</string>
+    <string name="no_stream_loaded">No stream loaded</string>
+    <string name="playback_error">Playback error</string>
+
+    <string name="cd_back">Back</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_replay">Replay</string>
+</resources>
