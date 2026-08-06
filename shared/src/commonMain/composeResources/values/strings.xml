@@ -5,8 +5,8 @@
     <string name="action_fetch_stream">Fetch Stream</string>
     <string name="action_play_stream">Play Stream</string>
 
-    <string name="stream_url_placeholder">Stream URL: —</string>
-    <string name="stream_url">Stream URL: %1$s</string>
+    <string name="stream_url_label">Stream URL:</string>
+    <string name="stream_url_placeholder">—</string>
     <string name="error_with_message">Error: %1$s</string>
     <string name="error_fetch_stream_failed">Failed to fetch stream</string>
 
