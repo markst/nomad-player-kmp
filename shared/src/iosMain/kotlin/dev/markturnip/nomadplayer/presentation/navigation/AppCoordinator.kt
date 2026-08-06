@@ -14,39 +14,51 @@ import kotlinx.cinterop.ExperimentalForeignApi
 import platform.UIKit.UINavigationController
 
 actual class AppCoordinator(
-    private val navigationController: UINavigationController
+    private val navigationController: UINavigationController,
 ) {
     actual constructor() : this(UINavigationController()) {
         setupNavigationController()
     }
 
     private fun setupNavigationController() {
-        val mainVC = ComposeUIViewController {
-            NomadTheme {
-                MainScreen(onPlayStream = ::navigateToPlayback)
+        val mainVC =
+            ComposeUIViewController {
+                NomadTheme {
+                    MainScreen(onPlayStream = ::navigateToPlayback)
+                }
             }
-        }
         navigationController.setViewControllers(listOf(mainVC), animated = false)
         applyBarAppearance(navigationController.navigationBar)
+        disableFullContentSwipeBack()
+    }
+
+    // iOS 26 added `interactiveContentPopGestureRecognizer`, which lets a horizontal
+    // swipe starting anywhere in the content area (not just the screen edge) pop the
+    // navigation stack. That conflicts with in-app horizontal drags (e.g. the seek
+    // slider), so keep only the classic edge-swipe pop gesture. Null on older OS
+    // versions where the property is unavailable.
+    private fun disableFullContentSwipeBack() {
+        navigationController.interactiveContentPopGestureRecognizer?.enabled = false
     }
 
     @Composable
     actual fun Content() {
         UIKitViewController(
             factory = { navigationController },
-            modifier = Modifier.fillMaxSize()
+            modifier = Modifier.fillMaxSize(),
         )
     }
 
     actual fun navigateToPlayback() {
-        val playbackVC = ComposeUIViewController {
-            NomadTheme {
-                PlaybackScreen(
-                    onBack = ::navigateBack,
-                    showTopBar = false
-                )
+        val playbackVC =
+            ComposeUIViewController {
+                NomadTheme {
+                    PlaybackScreen(
+                        onBack = ::navigateBack,
+                        showTopBar = false,
+                    )
+                }
             }
-        }
         navigationController.pushViewController(playbackVC, animated = true)
     }
 
