@@ -15,22 +15,38 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		BBF2933406AB3BAE5B660D73 /* Exceptions for "iosApp" folder in "iosApp" target */ = {
+		6E12934330241A16008484A2 /* Exceptions for "Application" folder in "iosApp" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Info.plist,
+				AppDelegate.swift,
+				SceneDelegate.swift,
+			);
+			target = D8545264E67616A9558F568E /* iosApp */;
+		};
+		6E12934630241A24008484A2 /* Exceptions for "Resource" folder in "iosApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Assets.xcassets,
 			);
 			target = D8545264E67616A9558F568E /* iosApp */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		5D4266FB4BA713C73074420B /* iosApp */ = {
+		6E129342302419EB008484A2 /* Application */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				BBF2933406AB3BAE5B660D73 /* Exceptions for "iosApp" folder in "iosApp" target */,
+				6E12934330241A16008484A2 /* Exceptions for "Application" folder in "iosApp" target */,
 			);
-			path = iosApp;
+			path = Application;
+			sourceTree = "<group>";
+		};
+		6E12934530241A21008484A2 /* Resource */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				6E12934630241A24008484A2 /* Exceptions for "Resource" folder in "iosApp" target */,
+			);
+			path = Resource;
 			sourceTree = "<group>";
 		};
 		7B55796D01BDAACF696A786F /* Configuration */ = {
@@ -63,8 +79,9 @@
 		1BC675BFBBD2E4DE11F9D54B = {
 			isa = PBXGroup;
 			children = (
+				6E129342302419EB008484A2 /* Application */,
+				6E12934530241A21008484A2 /* Resource */,
 				7B55796D01BDAACF696A786F /* Configuration */,
-				5D4266FB4BA713C73074420B /* iosApp */,
 				188A90F59CBFCD5212496E9D /* Products */,
 			);
 			sourceTree = "<group>";
@@ -84,9 +101,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				5D4266FB4BA713C73074420B /* iosApp */,
 			);
 			name = iosApp;
 			packageProductDependencies = (
@@ -242,11 +256,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
 				DEVELOPMENT_TEAM = "${TEAM_ID}";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = iosApp/Info.plist;
+				INFOPLIST_FILE = Application/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Nomad Player";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -336,11 +349,10 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
 				DEVELOPMENT_TEAM = "${TEAM_ID}";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = iosApp/Info.plist;
+				INFOPLIST_FILE = Application/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Nomad Player";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
