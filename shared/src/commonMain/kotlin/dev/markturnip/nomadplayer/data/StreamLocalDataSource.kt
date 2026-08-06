@@ -8,7 +8,6 @@ import nomad_player_kmp.shared.generated.resources.Res
  * Local stand-in for a remote catalog/API via [StreamDataSource].
  */
 class StreamLocalDataSource : StreamDataSource {
-
     private val json = Json { ignoreUnknownKeys = true }
 
     override suspend fun readStream(): StreamDto {
