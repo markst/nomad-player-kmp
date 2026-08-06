@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 
 expect class AppCoordinator() {
     fun navigateToPlayback()
+
     fun navigateBack()
 
     @Composable
