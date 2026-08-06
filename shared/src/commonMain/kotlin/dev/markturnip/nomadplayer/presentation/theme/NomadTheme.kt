@@ -13,25 +13,26 @@ private val Background = Color(0xFFF8FAFC)
 private val OnBackground = Color(0xFF0F172A)
 private val ErrorRed = Color(0xFFDC2626)
 
-private val NomadColorScheme = lightColorScheme(
-    primary = SoftBlue,
-    onPrimary = Color.White,
-    primaryContainer = SoftBlueContainer,
-    onPrimaryContainer = OnSoftBlueContainer,
-    secondary = Slate,
-    onSecondary = Color.White,
-    background = Background,
-    onBackground = OnBackground,
-    surface = Background,
-    onSurface = OnBackground,
-    error = ErrorRed,
-    onError = Color.White,
-)
+private val NomadColorScheme =
+    lightColorScheme(
+        primary = SoftBlue,
+        onPrimary = Color.White,
+        primaryContainer = SoftBlueContainer,
+        onPrimaryContainer = OnSoftBlueContainer,
+        secondary = Slate,
+        onSecondary = Color.White,
+        background = Background,
+        onBackground = OnBackground,
+        surface = Background,
+        onSurface = OnBackground,
+        error = ErrorRed,
+        onError = Color.White,
+    )
 
 @Composable
 fun NomadTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = NomadColorScheme,
-        content = content
+        content = content,
     )
 }
