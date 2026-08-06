@@ -5,4 +5,7 @@ import androidx.compose.ui.Modifier
 import dev.markturnip.streamplayer.PlatformMediaPlayer
 
 @Composable
-expect fun VideoPlayer(player: PlatformMediaPlayer, modifier: Modifier = Modifier)
+expect fun VideoPlayer(
+    player: PlatformMediaPlayer,
+    modifier: Modifier = Modifier,
+)
