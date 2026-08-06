@@ -15,5 +15,5 @@ data class StreamMediaItem(
     override val artist: String? = null,
     override val url: String,
     override val isLive: Boolean = false,
-    override val artworkUrl: String? = null
+    override val artworkUrl: String? = null,
 ) : MediaPlayerItem
