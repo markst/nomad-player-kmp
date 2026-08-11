@@ -16,8 +16,8 @@ import androidx.compose.ui.graphics.Color
 import dev.markturnip.nomadplayer.media.PlayerService
 import dev.markturnip.streamplayer.PlaybackState
 import dev.markturnip.streamplayer.compose.VideoPlayer
-import nomad_player_kmp.shared.generated.resources.Res
-import nomad_player_kmp.shared.generated.resources.playback_error
+import dev.markturnip.nomadplayer.shared.generated.resources.Res
+import dev.markturnip.nomadplayer.shared.generated.resources.playback_error
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
 

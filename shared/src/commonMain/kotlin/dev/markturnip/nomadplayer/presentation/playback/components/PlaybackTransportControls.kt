@@ -16,10 +16,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import dev.markturnip.nomadplayer.presentation.theme.AppIcons
 import dev.markturnip.streamplayer.PlaybackState
-import nomad_player_kmp.shared.generated.resources.Res
-import nomad_player_kmp.shared.generated.resources.cd_pause
-import nomad_player_kmp.shared.generated.resources.cd_play
-import nomad_player_kmp.shared.generated.resources.cd_replay
+import dev.markturnip.nomadplayer.shared.generated.resources.Res
+import dev.markturnip.nomadplayer.shared.generated.resources.cd_pause
+import dev.markturnip.nomadplayer.shared.generated.resources.cd_play
+import dev.markturnip.nomadplayer.shared.generated.resources.cd_replay
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
