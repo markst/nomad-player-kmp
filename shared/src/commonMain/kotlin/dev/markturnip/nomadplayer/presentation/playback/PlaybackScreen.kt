@@ -34,10 +34,10 @@ import dev.markturnip.nomadplayer.presentation.playback.components.PlaybackProgr
 import dev.markturnip.nomadplayer.presentation.playback.components.PlaybackTransportControls
 import dev.markturnip.nomadplayer.presentation.playback.components.PlaybackVideoArea
 import dev.markturnip.nomadplayer.presentation.theme.AppIcons
-import nomad_player_kmp.shared.generated.resources.Res
-import nomad_player_kmp.shared.generated.resources.cd_back
-import nomad_player_kmp.shared.generated.resources.no_stream_loaded
-import nomad_player_kmp.shared.generated.resources.playback_title_fallback
+import dev.markturnip.nomadplayer.shared.generated.resources.Res
+import dev.markturnip.nomadplayer.shared.generated.resources.cd_back
+import dev.markturnip.nomadplayer.shared.generated.resources.no_stream_loaded
+import dev.markturnip.nomadplayer.shared.generated.resources.playback_title_fallback
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 

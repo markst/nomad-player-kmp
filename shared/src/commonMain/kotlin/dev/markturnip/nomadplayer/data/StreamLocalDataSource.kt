@@ -1,7 +1,7 @@
 package dev.markturnip.nomadplayer.data
 
 import kotlinx.serialization.json.Json
-import nomad_player_kmp.shared.generated.resources.Res
+import dev.markturnip.nomadplayer.shared.generated.resources.Res
 
 /**
  * Reads stream metadata from bundled Compose resources (`files/payload.json`).

@@ -9,8 +9,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
-import nomad_player_kmp.shared.generated.resources.Res
-import nomad_player_kmp.shared.generated.resources.error_fetch_stream_failed
+import dev.markturnip.nomadplayer.shared.generated.resources.Res
+import dev.markturnip.nomadplayer.shared.generated.resources.error_fetch_stream_failed
 import org.jetbrains.compose.resources.getString
 
 class MainViewModel(

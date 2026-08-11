@@ -39,13 +39,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.markturnip.nomadplayer.domain.StreamInfo
 import dev.markturnip.nomadplayer.presentation.theme.AppIcons
 import dev.markturnip.nomadplayer.presentation.theme.NomadTheme
-import nomad_player_kmp.shared.generated.resources.Res
-import nomad_player_kmp.shared.generated.resources.action_fetch_stream
-import nomad_player_kmp.shared.generated.resources.action_play_stream
-import nomad_player_kmp.shared.generated.resources.app_name
-import nomad_player_kmp.shared.generated.resources.error_with_message
-import nomad_player_kmp.shared.generated.resources.stream_url_label
-import nomad_player_kmp.shared.generated.resources.stream_url_placeholder
+import dev.markturnip.nomadplayer.shared.generated.resources.Res
+import dev.markturnip.nomadplayer.shared.generated.resources.action_fetch_stream
+import dev.markturnip.nomadplayer.shared.generated.resources.action_play_stream
+import dev.markturnip.nomadplayer.shared.generated.resources.app_name
+import dev.markturnip.nomadplayer.shared.generated.resources.error_with_message
+import dev.markturnip.nomadplayer.shared.generated.resources.stream_url_label
+import dev.markturnip.nomadplayer.shared.generated.resources.stream_url_placeholder
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 

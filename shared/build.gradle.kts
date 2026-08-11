@@ -73,6 +73,10 @@ kotlin {
     }
 }
 
+compose.resources {
+    packageOfResClass = "dev.markturnip.nomadplayer.shared.generated.resources"
+}
+
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
