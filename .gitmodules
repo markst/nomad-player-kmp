@@ -1,3 +1,3 @@
-[submodule "submodules/streamplayer-kt"]
-	path = submodules/streamplayer-kt
-	url = https://github.com/markst/streamplayer-kt.git
+[submodule "submodules/streamplayer"]
+	path = submodules/streamplayer
+	url = https://github.com/markst/streamplayer.git

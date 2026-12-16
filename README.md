@@ -1,6 +1,6 @@
 # Nomad Player
 
-A Kotlin Multiplatform (Android + iOS) app for testing the multiplatform [streamplayer-kt](https://github.com/markst/streamplayer-kt) dependency.
+A Kotlin Multiplatform (Android + iOS) app for testing the multiplatform [streamplayer](https://github.com/markst/streamplayer) dependency.
 
 > **Work in progress.** Built for personal use and not widely tested.
 
@@ -26,7 +26,7 @@ The app opens on a home screen with two destinations.
 | `androidApp/`, `iosApp/` | Platform entry points. |
 | `shared/` | Compose UI and app logic: home, video demo, link player, playback. Layered `domain`, `data`, `media`, `presentation`, with Koin for injection. |
 | `streamplayer-compose/` | Compose `VideoPlayer` wrapper around the player library. |
-| `submodules/streamplayer-kt` | Git submodule: the playback library (queue, metadata, Now Playing). |
+| `submodules/streamplayer` | Git submodule: the playback library (queue, metadata, Now Playing). |
 
 ## Building
 
@@ -48,7 +48,7 @@ git clone --recurse-submodules https://github.com/markst/nomad-player-kmp   # or
 
 - **Links** go through `ResolverApi` (`shared/.../data/ResolverApi.kt`), which calls `GET /api/resolve?url=` on the [stream-resolver](https://github.com/markst/stream-resolver) service (deployed at `https://nts-stream-resolver.vercel.app`). A response is either a single track (`stream_url`, plus optional `title`, `artist`, `artwork_url`, `duration`), an album (`items`, a list of track links), or an `error`. Which links are accepted is decided by the resolver; see its README.
 - **Queue:** `LinkViewModel` keeps the list. Entries are handed to the player as queue items whose id is the track's link; the player's resolver callback calls `LinkRepository.resolveTrack` when an item is about to play. Adding while a queue is playing uses the library's `addToQueue`; otherwise the new entries start playing.
-- **Playback** uses [`streamplayer-kt`](https://github.com/markst/streamplayer-kt) through `PlayerService`: queue playback, `subscribeError`, `release()` and cancellable subscriptions on both platforms, and Now Playing / media notifications.
+- **Playback** uses [`streamplayer`](https://github.com/markst/streamplayer) through `PlayerService`: queue playback, `subscribeError`, `release()` and cancellable subscriptions on both platforms, and Now Playing / media notifications.
 - **iOS layout:** pushed screens are laid out below the transparent navigation bar, which would otherwise swallow touches at the top of the content.
 - **Dependency injection:** the HTTP client, repositories, use cases and player service are registered in Koin (`AppModule`), so the data layer is tested with Ktor's mock engine.
 

@@ -1,11 +1,11 @@
 # Media player submodule reference
 
-Submodule path: `submodules/streamplayer-kt` (Gradle module `:streamplayer`).
+Submodule path: `submodules/streamplayer` (Gradle module `:streamplayer`).
 
 ## Layout
 
 ```
-submodules/streamplayer-kt/
+submodules/streamplayer/
 ├── Package.swift                 # Standalone SPM entry
 ├── streamplayer/                 # Gradle module
 │   ├── build.gradle.kts          # KMP + android library + swiftPMDependencies
@@ -23,7 +23,7 @@ submodules/streamplayer-kt/
 
 ## Versions
 
-Check `submodules/streamplayer-kt/gradle/libs.versions.toml` — do not assume forever:
+Check `submodules/streamplayer/gradle/libs.versions.toml` — do not assume forever:
 
 - Kotlin with `swiftPMDependencies` support
 - AGP / `com.android.kotlin.multiplatform.library`
@@ -96,7 +96,7 @@ Manifest snippet (from `MediaPlayerService` KDoc):
 
 | Consumer | How |
 |----------|-----|
-| KMP (this app) | `includeBuild("submodules/streamplayer-kt")` → `dev.markturnip:streamplayer` |
+| KMP (this app) | `includeBuild("submodules/streamplayer")` → `dev.markturnip:streamplayer` |
 | Pure Swift app | Root or `streamplayer/native/Package.swift` as SPM dependency |
 
 Prefer keeping Swift sources under `streamplayer/native/` so both paths stay one tree.

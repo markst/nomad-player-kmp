@@ -1,7 +1,7 @@
 ---
 name: media-player
 description: >-
-  Use and modify the owned KMP streamplayer-kt git submodule (PlatformMediaPlayer,
+  Use and modify the owned KMP streamplayer git submodule (PlatformMediaPlayer,
   ExoPlayer/AVPlayer). Apply when wiring playback into nomad-player-kmp, changing
   the streamplayer submodule, MediaPlayerItem, MediaPlayerService, Swift player
   package, or when the user mentions media player, stream playback, or
@@ -12,13 +12,13 @@ description: >-
 
 ## Ownership
 
-The media player lives as a **git submodule at `submodules/streamplayer-kt`** (see `.gitmodules`). We own that repository — we are at ease to make modifications as we see fit. Prefer fixing or extending the submodule over workarounds in the app when the right place for a change is the player.
+The media player lives as a **git submodule at `submodules/streamplayer`** (see `.gitmodules`). We own that repository — we are at ease to make modifications as we see fit. Prefer fixing or extending the submodule over workarounds in the app when the right place for a change is the player.
 
 Do not treat it as a frozen third-party dependency. Edit sources in place, commit in the submodule repo, then bump the parent submodule pointer.
 
 ## What it is
 
-KMP audio player submodule (`streamplayer-kt` → Gradle module `:streamplayer`):
+KMP audio player submodule (`streamplayer` → Gradle module `:streamplayer`):
 
 | Layer | Role |
 |-------|------|
@@ -47,7 +47,7 @@ Parent already composites the submodule:
 // settings.gradle.kts
 // Composite build: :streamplayer project from submodule is auto-substituted
 // for any dependency on "dev.markturnip:streamplayer" in the parent build.
-includeBuild("submodules/streamplayer-kt")
+includeBuild("submodules/streamplayer")
 ```
 
 Consume via version catalog / coordinates (e.g. `androidApp`, `streamplayer-compose`):
@@ -62,7 +62,7 @@ Or include the project directly:
 // settings.gradle.kts
 include(":streamplayer")
 project(":streamplayer").projectDir =
-    file("submodules/streamplayer-kt/streamplayer")
+    file("submodules/streamplayer/streamplayer")
 ```
 
 Then in `:shared` (or a wrapper module):
@@ -107,12 +107,12 @@ No extra initialize. `PlatformMediaPlayer` subclasses Swift `MediaPlayController
 ## Submodule workflow
 
 ```bash
-cd submodules/streamplayer-kt
+cd submodules/streamplayer
 git add … && git commit && git push
 
 cd ../..
-git add submodules/streamplayer-kt
-git commit -m "Bump streamplayer-kt submodule"
+git add submodules/streamplayer
+git commit -m "Bump streamplayer submodule"
 ```
 
 Init/update after clone: `git submodule update --init --recursive`.
@@ -121,7 +121,7 @@ Init/update after clone: `git submodule update --init --recursive`.
 
 When working with playback here:
 
-1. Work in `submodules/streamplayer-kt` (module `:streamplayer`).
+1. Work in `submodules/streamplayer` (module `:streamplayer`).
 2. Read current expect API and the platform actual you will touch.
 3. Prefer submodule changes for player behavior; ask before large cross-cutting API breaks.
 4. Keep Android (ExoPlayer/service) and iOS (Swift + Kotlin bridge) in sync when changing the common contract.

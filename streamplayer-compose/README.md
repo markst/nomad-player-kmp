@@ -1,6 +1,6 @@
 # streamplayer-compose
 
-Compose Multiplatform wrapper around [streamplayer-kt](../submodules/streamplayer-kt).
+Compose Multiplatform wrapper around [streamplayer-kt](../submodules/streamplayer).
 
 The player submodule stays UI-framework-agnostic (KMP + Swift Package). This module exists so Compose apps can render its platform video surface without pulling Compose into the submodule.
 
