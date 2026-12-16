@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.UIKitViewController
 import androidx.compose.ui.window.ComposeUIViewController
-import dev.markturnip.nomadplayer.presentation.album.AlbumScreen
+import dev.markturnip.nomadplayer.presentation.link.LinkScreen
 import dev.markturnip.nomadplayer.presentation.main.MainScreen
 import dev.markturnip.nomadplayer.presentation.playback.PlaybackScreen
 import dev.markturnip.nomadplayer.presentation.theme.NomadTheme
@@ -26,7 +26,7 @@ actual class AppCoordinator(
         val mainVC =
             ComposeUIViewController {
                 NomadTheme {
-                    MainScreen(onPlayStream = ::navigateToPlayback, onOpenAlbum = ::navigateToAlbum)
+                    MainScreen(onPlayStream = ::navigateToPlayback, onOpenLink = ::navigateToLink)
                 }
             }
         navigationController.setViewControllers(listOf(mainVC), animated = false)
@@ -64,12 +64,12 @@ actual class AppCoordinator(
         navigationController.pushViewController(playbackVC, animated = true)
     }
 
-    actual fun navigateToAlbum() {
+    actual fun navigateToLink() {
         val albumVC =
             ComposeUIViewController {
                 NomadTheme {
                     // The navigation controller provides the back button.
-                    AlbumScreen(onBack = ::navigateBack, showBackButton = false)
+                    LinkScreen(onBack = ::navigateBack, showBackButton = false)
                 }
             }
         // The transparent navigation bar swallows touches over the top of the content, and this screen has

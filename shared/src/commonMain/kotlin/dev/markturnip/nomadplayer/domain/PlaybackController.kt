@@ -22,11 +22,14 @@ interface PlaybackController {
 
     fun play(stream: StreamInfo)
 
-    /** Plays an album's tracks as a queue, resolving each track's stream just before it plays. */
-    fun playAlbum(
-        album: Album,
+    /** Plays the entries as a queue, resolving each one's stream just before it plays. */
+    fun playQueue(
+        entries: List<QueueEntry>,
         startIndex: Int = 0,
     )
+
+    /** Appends entries to the playing queue without interrupting the current track. */
+    fun addToQueue(entries: List<QueueEntry>)
 
     fun next()
 

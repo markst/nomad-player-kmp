@@ -1,8 +1,8 @@
 package dev.markturnip.nomadplayer.media
 
-import dev.markturnip.nomadplayer.domain.Album
-import dev.markturnip.nomadplayer.domain.AlbumRepository
+import dev.markturnip.nomadplayer.domain.LinkRepository
 import dev.markturnip.nomadplayer.domain.PlaybackController
+import dev.markturnip.nomadplayer.domain.QueueEntry
 import dev.markturnip.nomadplayer.domain.StreamInfo
 import dev.markturnip.streamplayer.PlatformMediaPlayer
 import dev.markturnip.streamplayer.PlaybackState
@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
  * Seek scrubbing and other UI state live in Presentation (e.g. PlaybackViewModel).
  */
 class PlayerService(
-    private val albums: AlbumRepository,
+    private val links: LinkRepository,
 ) : PlaybackController {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -52,8 +52,8 @@ class PlayerService(
         player.playItem(StreamMediaItem(id = stream.url, title = stream.title, url = stream.url))
     }
 
-    override fun playAlbum(
-        album: Album,
+    override fun playQueue(
+        entries: List<QueueEntry>,
         startIndex: Int,
     ) {
         _queueError.value = null
@@ -61,7 +61,7 @@ class PlayerService(
             QueueItemResolver { item, completion ->
                 scope.launch {
                     try {
-                        completion(albums.resolveTrack(item.id).toQueueItem(), null)
+                        completion(links.resolveTrack(item.id).toQueueItem(), null)
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
@@ -70,8 +70,10 @@ class PlayerService(
                     }
                 }
             }
-        player.playQueue(album.toQueueItems(), startIndex, resolver)
+        player.playQueue(entries.toQueueItems(), startIndex, resolver)
     }
+
+    override fun addToQueue(entries: List<QueueEntry>) = player.addToQueue(entries.toQueueItems())
 
     override fun next() = player.nextItem()
 

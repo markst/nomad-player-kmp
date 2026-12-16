@@ -9,4 +9,4 @@ data object MainRoute
 data object PlaybackRoute
 
 @Serializable
-data object AlbumRoute
+data object LinkRoute

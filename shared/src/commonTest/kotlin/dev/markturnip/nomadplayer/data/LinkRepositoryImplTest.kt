@@ -1,5 +1,6 @@
 package dev.markturnip.nomadplayer.data
 
+import dev.markturnip.nomadplayer.domain.ResolvedLink
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
@@ -14,12 +15,12 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
-class AlbumRepositoryImplTest {
+class LinkRepositoryImplTest {
     private fun repository(
         status: HttpStatusCode = HttpStatusCode.OK,
         body: String,
         onRequest: (String) -> Unit = {},
-    ): AlbumRepositoryImpl {
+    ): LinkRepositoryImpl {
         val client =
             HttpClient(
                 MockEngine { request ->
@@ -29,11 +30,11 @@ class AlbumRepositoryImplTest {
             ) {
                 install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
             }
-        return AlbumRepositoryImpl(ResolverApi(client, endpoint = "https://resolver.test/api/resolve"))
+        return LinkRepositoryImpl(ResolverApi(client, endpoint = "https://resolver.test/api/resolve"))
     }
 
     @Test
-    fun fetchAlbum_mapsTheTrackList() =
+    fun resolveLink_anAlbumBecomesATrackList() =
         runTest {
             var requested = ""
             val repository =
@@ -44,7 +45,8 @@ class AlbumRepositoryImplTest {
                     onRequest = { requested = it },
                 )
 
-            val album = repository.fetchAlbum("https://a.bandcamp.com/album/x")
+            val link = repository.resolveLink("https://a.bandcamp.com/album/x")
+            val album = (link as ResolvedLink.Collection).album
 
             assertEquals("https://a.bandcamp.com/album/x", requested)
             assertEquals("Album", album.title)
@@ -54,12 +56,24 @@ class AlbumRepositoryImplTest {
         }
 
     @Test
-    fun fetchAlbum_rejectsASingleTrack() =
+    fun resolveLink_aSingleTrackBecomesATrackWithItsStream() =
         runTest {
-            val repository = repository(body = """{"stream_url":"https://cdn/one.mp3","title":"One"}""")
+            val repository = repository(body = """{"stream_url":"https://cdn/one.mp3","title":"One","artist":"Artist","duration":61.5}""")
 
-            val error = assertFailsWith<ResolverException> { repository.fetchAlbum("https://a.bandcamp.com/track/one") }
-            assertEquals("This link is not an album", error.message)
+            val link = repository.resolveLink("https://soundcloud.com/a/one") as ResolvedLink.Track
+
+            assertEquals("https://soundcloud.com/a/one", link.url)
+            assertEquals("https://cdn/one.mp3", link.track.streamUrl)
+            assertEquals("One", link.track.title)
+        }
+
+    @Test
+    fun resolveLink_aResponseWithNeitherStreamNorTracksIsRejected() =
+        runTest {
+            val repository = repository(body = """{"title":"Nothing"}""")
+
+            val error = assertFailsWith<ResolverException> { repository.resolveLink("https://a.bandcamp.com/x") }
+            assertEquals("No stream found for this link", error.message)
         }
 
     @Test

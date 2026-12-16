@@ -42,7 +42,7 @@ import dev.markturnip.nomadplayer.presentation.theme.AppIcons
 import dev.markturnip.nomadplayer.presentation.theme.NomadTheme
 import dev.markturnip.nomadplayer.shared.generated.resources.Res
 import dev.markturnip.nomadplayer.shared.generated.resources.action_fetch_stream
-import dev.markturnip.nomadplayer.shared.generated.resources.action_open_album
+import dev.markturnip.nomadplayer.shared.generated.resources.action_open_link
 import dev.markturnip.nomadplayer.shared.generated.resources.action_play_stream
 import dev.markturnip.nomadplayer.shared.generated.resources.app_name
 import dev.markturnip.nomadplayer.shared.generated.resources.error_with_message
@@ -54,7 +54,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun MainScreen(
     onPlayStream: () -> Unit,
-    onOpenAlbum: () -> Unit,
+    onOpenLink: () -> Unit,
     viewModel: MainViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -94,8 +94,8 @@ fun MainScreen(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                OutlinedButton(onClick = onOpenAlbum) {
-                    Text(stringResource(Res.string.action_open_album))
+                OutlinedButton(onClick = onOpenLink) {
+                    Text(stringResource(Res.string.action_open_link))
                 }
 
                 Spacer(modifier = Modifier.height(24.dp))

@@ -1,19 +1,19 @@
 package dev.markturnip.nomadplayer.di
 
-import dev.markturnip.nomadplayer.data.AlbumRepositoryImpl
+import dev.markturnip.nomadplayer.data.LinkRepositoryImpl
 import dev.markturnip.nomadplayer.data.ResolverApi
 import dev.markturnip.nomadplayer.data.StreamDataSource
 import dev.markturnip.nomadplayer.data.StreamLocalDataSource
 import dev.markturnip.nomadplayer.data.StreamRepositoryImpl
-import dev.markturnip.nomadplayer.domain.AlbumRepository
-import dev.markturnip.nomadplayer.domain.FetchAlbumUseCase
 import dev.markturnip.nomadplayer.domain.FetchStreamUseCase
+import dev.markturnip.nomadplayer.domain.LinkRepository
 import dev.markturnip.nomadplayer.domain.PlaybackController
+import dev.markturnip.nomadplayer.domain.ResolveLinkUseCase
 import dev.markturnip.nomadplayer.domain.StreamRepository
 import dev.markturnip.nomadplayer.domain.StreamSession
 import dev.markturnip.nomadplayer.isDebug
 import dev.markturnip.nomadplayer.media.PlayerService
-import dev.markturnip.nomadplayer.presentation.album.AlbumViewModel
+import dev.markturnip.nomadplayer.presentation.link.LinkViewModel
 import dev.markturnip.nomadplayer.presentation.main.MainViewModel
 import dev.markturnip.nomadplayer.presentation.playback.PlaybackViewModel
 import io.ktor.client.HttpClient
@@ -48,11 +48,11 @@ val appModule =
             }
         }
         single { ResolverApi(get()) }
-        single<AlbumRepository> { AlbumRepositoryImpl(get()) }
-        factoryOf(::FetchAlbumUseCase)
+        single<LinkRepository> { LinkRepositoryImpl(get()) }
+        factoryOf(::ResolveLinkUseCase)
         singleOf(::PlayerService)
         single<PlaybackController> { get<PlayerService>() }
         viewModelOf(::MainViewModel)
         viewModelOf(::PlaybackViewModel)
-        viewModelOf(::AlbumViewModel)
+        viewModelOf(::LinkViewModel)
     }

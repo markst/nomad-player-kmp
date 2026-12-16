@@ -1,4 +1,4 @@
-package dev.markturnip.nomadplayer.presentation.album
+package dev.markturnip.nomadplayer.presentation.link
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -21,13 +21,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -36,26 +39,30 @@ import dev.markturnip.nomadplayer.presentation.theme.AppIcons
 import dev.markturnip.nomadplayer.utils.formatSeconds
 import dev.markturnip.streamplayer.PlaybackState
 import dev.markturnip.nomadplayer.shared.generated.resources.Res
-import dev.markturnip.nomadplayer.shared.generated.resources.action_load_album
-import dev.markturnip.nomadplayer.shared.generated.resources.album_title
-import dev.markturnip.nomadplayer.shared.generated.resources.album_track_count
-import dev.markturnip.nomadplayer.shared.generated.resources.album_url_label
+import dev.markturnip.nomadplayer.shared.generated.resources.action_add_link
+import dev.markturnip.nomadplayer.shared.generated.resources.action_clear_queue
+import dev.markturnip.nomadplayer.shared.generated.resources.action_paste_link
 import dev.markturnip.nomadplayer.shared.generated.resources.cd_back
 import dev.markturnip.nomadplayer.shared.generated.resources.cd_next
 import dev.markturnip.nomadplayer.shared.generated.resources.cd_pause
 import dev.markturnip.nomadplayer.shared.generated.resources.cd_play
 import dev.markturnip.nomadplayer.shared.generated.resources.cd_previous
 import dev.markturnip.nomadplayer.shared.generated.resources.error_with_message
+import dev.markturnip.nomadplayer.shared.generated.resources.link_empty_hint
+import dev.markturnip.nomadplayer.shared.generated.resources.link_title
+import dev.markturnip.nomadplayer.shared.generated.resources.link_url_label
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
+@Suppress("DEPRECATION")
 @Composable
-fun AlbumScreen(
+fun LinkScreen(
     onBack: () -> Unit,
     showBackButton: Boolean = true,
-    viewModel: AlbumViewModel = koinViewModel(),
+    viewModel: LinkViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val clipboard = LocalClipboardManager.current
 
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -76,12 +83,12 @@ fun AlbumScreen(
                 } else {
                     Spacer(Modifier.width(16.dp))
                 }
-                Text(stringResource(Res.string.album_title), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(Res.string.link_title), style = MaterialTheme.typography.titleLarge)
             }
         },
         bottomBar = {
             if (state.currentIndex != null) {
-                AlbumTransportBar(
+                LinkTransportBar(
                     state = state,
                     onPrevious = viewModel::previous,
                     onNext = viewModel::next,
@@ -98,23 +105,35 @@ fun AlbumScreen(
                     .padding(innerPadding)
                     .padding(horizontal = 16.dp),
         ) {
-            Row(
+            OutlinedTextField(
+                value = state.url,
+                onValueChange = viewModel::onUrlChange,
+                label = { Text(stringResource(Res.string.link_url_label)) },
+                singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedTextField(
-                    value = state.url,
-                    onValueChange = viewModel::onUrlChange,
-                    label = { Text(stringResource(Res.string.album_url_label)) },
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                Button(onClick = viewModel::load, enabled = !state.loading && state.url.isNotBlank()) {
+                OutlinedButton(
+                    onClick = { clipboard.getText()?.text?.let(viewModel::paste) },
+                    enabled = !state.loading,
+                ) {
+                    Text(stringResource(Res.string.action_paste_link))
+                }
+                Button(onClick = viewModel::add, enabled = !state.loading && state.url.isNotBlank()) {
                     if (state.loading) {
                         CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                     } else {
-                        Text(stringResource(Res.string.action_load_album))
+                        Text(stringResource(Res.string.action_add_link))
+                    }
+                }
+                Spacer(Modifier.weight(1f))
+                if (state.entries.isNotEmpty()) {
+                    TextButton(onClick = viewModel::clear) {
+                        Text(stringResource(Res.string.action_clear_queue))
                     }
                 }
             }
@@ -128,19 +147,25 @@ fun AlbumScreen(
                 )
             }
 
-            state.album?.let { album ->
-                Column(modifier = Modifier.padding(vertical = 12.dp)) {
-                    Text(album.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text(
-                        text =
-                            listOfNotNull(album.artist, stringResource(Res.string.album_track_count, album.tracks.size))
-                                .joinToString(" · "),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                }
-                HorizontalDivider()
+            if (state.entries.isEmpty()) {
+                Text(
+                    text = stringResource(Res.string.link_empty_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(top = 24.dp),
+                )
+            } else {
+                HorizontalDivider(modifier = Modifier.padding(top = 12.dp))
                 LazyColumn(modifier = Modifier.weight(1f)) {
-                    itemsIndexed(album.tracks) { index, track ->
+                    itemsIndexed(state.entries) { index, entry ->
+                        val previousGroup = state.entries.getOrNull(index - 1)?.group
+                        if (entry.group != null && entry.group != previousGroup) {
+                            Text(
+                                text = listOfNotNull(entry.group, entry.artist).joinToString(" · "),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(top = 16.dp, bottom = 4.dp),
+                            )
+                        }
                         val current = index == state.currentIndex
                         Row(
                             modifier =
@@ -152,14 +177,19 @@ fun AlbumScreen(
                         ) {
                             TrackMarker(index = index, current = current, playing = state.playbackState == PlaybackState.PLAYING)
                             Spacer(Modifier.width(12.dp))
-                            Text(
-                                text = track.title,
-                                style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = if (current) FontWeight.Bold else FontWeight.Normal,
-                                color = if (current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = entry.title,
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    fontWeight = if (current) FontWeight.Bold else FontWeight.Normal,
+                                    color = if (current) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                if (entry.group == null && entry.artist != null) {
+                                    Text(entry.artist, style = MaterialTheme.typography.bodySmall, maxLines = 1)
+                                }
+                            }
                         }
                     }
                 }
@@ -190,8 +220,8 @@ private fun TrackMarker(
 }
 
 @Composable
-private fun AlbumTransportBar(
-    state: AlbumUiState,
+private fun LinkTransportBar(
+    state: LinkUiState,
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onPlay: () -> Unit,

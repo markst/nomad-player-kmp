@@ -1,33 +1,25 @@
 package dev.markturnip.nomadplayer.media
 
-import dev.markturnip.nomadplayer.domain.Album
-import dev.markturnip.nomadplayer.domain.AlbumTrack
+import dev.markturnip.nomadplayer.domain.QueueEntry
 import dev.markturnip.nomadplayer.domain.ResolvedTrack
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-class AlbumQueueTest {
-    private val album =
-        Album(
-            url = "https://a.bandcamp.com/album/x",
-            title = "Album",
-            artist = "Artist",
-            artworkUrl = "https://art/a.jpg",
-            tracks =
-                listOf(
-                    AlbumTrack("https://a.bandcamp.com/track/one", "One"),
-                    AlbumTrack("https://a.bandcamp.com/track/two", "Two"),
-                ),
+class QueueMappingTest {
+    private val entries =
+        listOf(
+            QueueEntry("https://a.bandcamp.com/track/one", "One", "Artist", "https://art/a.jpg", group = "Album"),
+            QueueEntry("https://soundcloud.com/b/two", "Two", null, null, group = null),
         )
 
     @Test
-    fun toQueueItems_usesTheTrackLinkAsIdAndTheAlbumArtistAndArtwork() {
-        val items = album.toQueueItems()
+    fun toQueueItems_usesTheLinkAsIdAndKeepsTheMetadata() {
+        val items = entries.toQueueItems()
 
-        assertEquals(listOf("https://a.bandcamp.com/track/one", "https://a.bandcamp.com/track/two"), items.map { it.id })
+        assertEquals(listOf("https://a.bandcamp.com/track/one", "https://soundcloud.com/b/two"), items.map { it.id })
         assertEquals(listOf("One", "Two"), items.map { it.title })
-        assertEquals(listOf("Artist", "Artist"), items.map { it.artist })
+        assertEquals(listOf("Artist", null), items.map { it.artist })
         assertEquals("https://art/a.jpg", items.first().artworkUrl)
         assertNull(items.first().duration)
     }
