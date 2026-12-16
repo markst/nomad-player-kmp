@@ -7,3 +7,6 @@ data object MainRoute
 
 @Serializable
 data object PlaybackRoute
+
+@Serializable
+data object AlbumRoute

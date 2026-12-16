@@ -18,4 +18,13 @@
     <string name="cd_play">Play</string>
     <string name="cd_pause">Pause</string>
     <string name="cd_replay">Replay</string>
+
+    <string name="action_open_album">Open Album</string>
+    <string name="album_title">Album Queue</string>
+    <string name="album_url_label">Bandcamp album URL</string>
+    <string name="action_load_album">Load</string>
+    <string name="album_track_count">%1$d tracks</string>
+    <string name="error_album_failed">Failed to load album</string>
+    <string name="cd_previous">Previous track</string>
+    <string name="cd_next">Next track</string>
 </resources>

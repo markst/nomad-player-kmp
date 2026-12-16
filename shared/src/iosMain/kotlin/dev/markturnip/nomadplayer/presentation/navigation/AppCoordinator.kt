@@ -7,11 +7,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.UIKitViewController
 import androidx.compose.ui.window.ComposeUIViewController
+import dev.markturnip.nomadplayer.presentation.album.AlbumScreen
 import dev.markturnip.nomadplayer.presentation.main.MainScreen
 import dev.markturnip.nomadplayer.presentation.playback.PlaybackScreen
 import dev.markturnip.nomadplayer.presentation.theme.NomadTheme
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.UIKit.UINavigationController
+import platform.UIKit.UIRectEdgeNone
 
 actual class AppCoordinator(
     private val navigationController: UINavigationController,
@@ -24,7 +26,7 @@ actual class AppCoordinator(
         val mainVC =
             ComposeUIViewController {
                 NomadTheme {
-                    MainScreen(onPlayStream = ::navigateToPlayback)
+                    MainScreen(onPlayStream = ::navigateToPlayback, onOpenAlbum = ::navigateToAlbum)
                 }
             }
         navigationController.setViewControllers(listOf(mainVC), animated = false)
@@ -60,6 +62,20 @@ actual class AppCoordinator(
                 }
             }
         navigationController.pushViewController(playbackVC, animated = true)
+    }
+
+    actual fun navigateToAlbum() {
+        val albumVC =
+            ComposeUIViewController {
+                NomadTheme {
+                    // The navigation controller provides the back button.
+                    AlbumScreen(onBack = ::navigateBack, showBackButton = false)
+                }
+            }
+        // The transparent navigation bar swallows touches over the top of the content, and this screen has
+        // controls there, so lay the content out below the bar.
+        albumVC.edgesForExtendedLayout = UIRectEdgeNone
+        navigationController.pushViewController(albumVC, animated = true)
     }
 
     actual fun navigateBack() {

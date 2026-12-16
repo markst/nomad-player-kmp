@@ -8,6 +8,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import dev.markturnip.nomadplayer.presentation.album.AlbumScreen
 import dev.markturnip.nomadplayer.presentation.main.MainScreen
 import dev.markturnip.nomadplayer.presentation.playback.PlaybackScreen
 
@@ -21,16 +22,23 @@ actual class AppCoordinator actual constructor() {
 
         NavHost(navController = controller, startDestination = MainRoute) {
             composable<MainRoute> {
-                MainScreen(onPlayStream = ::navigateToPlayback)
+                MainScreen(onPlayStream = ::navigateToPlayback, onOpenAlbum = ::navigateToAlbum)
             }
             composable<PlaybackRoute> {
                 PlaybackScreen(onBack = ::navigateBack)
+            }
+            composable<AlbumRoute> {
+                AlbumScreen(onBack = ::navigateBack)
             }
         }
     }
 
     actual fun navigateToPlayback() {
         navController?.navigate(PlaybackRoute)
+    }
+
+    actual fun navigateToAlbum() {
+        navController?.navigate(AlbumRoute)
     }
 
     actual fun navigateBack() {

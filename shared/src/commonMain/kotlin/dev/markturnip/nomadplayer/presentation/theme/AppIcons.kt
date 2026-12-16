@@ -106,4 +106,52 @@ object AppIcons {
                 }
             }.build()
     }
+
+    val SkipNext: ImageVector by lazy {
+        ImageVector
+            .Builder(
+                name = "SkipNext",
+                defaultWidth = 24.dp,
+                defaultHeight = 24.dp,
+                viewportWidth = 24f,
+                viewportHeight = 24f,
+            ).apply {
+                path(fill = SolidColor(Color.Black)) {
+                    moveTo(6f, 18f)
+                    lineToRelative(8.5f, -6f)
+                    lineTo(6f, 6f)
+                    verticalLineToRelative(12f)
+                    close()
+                    moveTo(16f, 6f)
+                    verticalLineToRelative(12f)
+                    horizontalLineToRelative(2f)
+                    verticalLineTo(6f)
+                    horizontalLineToRelative(-2f)
+                    close()
+                }
+            }.build()
+    }
+
+    val SkipPrevious: ImageVector by lazy {
+        ImageVector
+            .Builder(
+                name = "SkipPrevious",
+                defaultWidth = 24.dp,
+                defaultHeight = 24.dp,
+                viewportWidth = 24f,
+                viewportHeight = 24f,
+            ).apply {
+                path(fill = SolidColor(Color.Black)) {
+                    moveTo(6f, 6f)
+                    horizontalLineToRelative(2f)
+                    verticalLineToRelative(12f)
+                    horizontalLineTo(6f)
+                    close()
+                    moveTo(9.5f, 12f)
+                    lineToRelative(8.5f, 6f)
+                    verticalLineTo(6f)
+                    close()
+                }
+            }.build()
+    }
 }
