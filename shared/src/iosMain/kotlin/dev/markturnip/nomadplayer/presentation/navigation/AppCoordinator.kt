@@ -7,8 +7,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.UIKitViewController
 import androidx.compose.ui.window.ComposeUIViewController
+import dev.markturnip.nomadplayer.presentation.home.HomeScreen
 import dev.markturnip.nomadplayer.presentation.link.LinkScreen
-import dev.markturnip.nomadplayer.presentation.main.MainScreen
+import dev.markturnip.nomadplayer.presentation.main.VideoDemoScreen
 import dev.markturnip.nomadplayer.presentation.playback.PlaybackScreen
 import dev.markturnip.nomadplayer.presentation.theme.NomadTheme
 import kotlinx.cinterop.ExperimentalForeignApi
@@ -26,7 +27,7 @@ actual class AppCoordinator(
         val mainVC =
             ComposeUIViewController {
                 NomadTheme {
-                    MainScreen(onPlayStream = ::navigateToPlayback, onOpenLink = ::navigateToLink)
+                    HomeScreen(onOpenVideoDemo = ::navigateToVideoDemo, onOpenLinkPlayer = ::navigateToLink)
                 }
             }
         navigationController.setViewControllers(listOf(mainVC), animated = false)
@@ -49,6 +50,18 @@ actual class AppCoordinator(
             factory = { navigationController },
             modifier = Modifier.fillMaxSize(),
         )
+    }
+
+    actual fun navigateToVideoDemo() {
+        val demoVC =
+            ComposeUIViewController {
+                NomadTheme {
+                    VideoDemoScreen(onPlayStream = ::navigateToPlayback)
+                }
+            }
+        // Same as the link screen: keep the content below the transparent navigation bar.
+        demoVC.edgesForExtendedLayout = UIRectEdgeNone
+        navigationController.pushViewController(demoVC, animated = true)
     }
 
     actual fun navigateToPlayback() {

@@ -8,8 +8,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import dev.markturnip.nomadplayer.presentation.home.HomeScreen
 import dev.markturnip.nomadplayer.presentation.link.LinkScreen
-import dev.markturnip.nomadplayer.presentation.main.MainScreen
+import dev.markturnip.nomadplayer.presentation.main.VideoDemoScreen
 import dev.markturnip.nomadplayer.presentation.playback.PlaybackScreen
 
 actual class AppCoordinator actual constructor() {
@@ -20,9 +21,12 @@ actual class AppCoordinator actual constructor() {
         val controller = rememberNavController()
         navController = controller
 
-        NavHost(navController = controller, startDestination = MainRoute) {
-            composable<MainRoute> {
-                MainScreen(onPlayStream = ::navigateToPlayback, onOpenLink = ::navigateToLink)
+        NavHost(navController = controller, startDestination = HomeRoute) {
+            composable<HomeRoute> {
+                HomeScreen(onOpenVideoDemo = ::navigateToVideoDemo, onOpenLinkPlayer = ::navigateToLink)
+            }
+            composable<VideoDemoRoute> {
+                VideoDemoScreen(onPlayStream = ::navigateToPlayback)
             }
             composable<PlaybackRoute> {
                 PlaybackScreen(onBack = ::navigateBack)
@@ -31,6 +35,10 @@ actual class AppCoordinator actual constructor() {
                 LinkScreen(onBack = ::navigateBack)
             }
         }
+    }
+
+    actual fun navigateToVideoDemo() {
+        navController?.navigate(VideoDemoRoute)
     }
 
     actual fun navigateToPlayback() {
