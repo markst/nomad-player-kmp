@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 
 /**
  * Response of the stream resolver (`GET /api/resolve?url=`). A single track has [streamUrl];
- * a Bandcamp album has [items]; a failure has [error]. Every field is optional because the shapes differ.
+ * an album has [items]; a failure has [error]. Every field is optional because the shapes differ.
  */
 @Serializable
 data class ResolverDto(

@@ -23,9 +23,9 @@
     <string name="home_video_demo">Video demo</string>
     <string name="home_video_demo_description">Fetch a stream and play it as video.</string>
     <string name="home_link_player">Link player</string>
-    <string name="home_link_player_description">Paste NTS, SoundCloud, Mixcloud or Bandcamp links and play them as one queue.</string>
+    <string name="home_link_player_description">Paste links and play them as one queue.</string>
     <string name="link_title">Open Link</string>
-    <string name="link_url_label">NTS, SoundCloud, Mixcloud or Bandcamp link</string>
+    <string name="link_url_label">Link</string>
     <string name="link_empty_hint">Paste a link to a track, mix or album. Albums add all their tracks; add more links to keep building the queue.</string>
     <string name="action_paste_link">Paste</string>
     <string name="action_add_link">Add</string>

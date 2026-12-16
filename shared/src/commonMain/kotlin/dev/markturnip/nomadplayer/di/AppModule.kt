@@ -43,7 +43,7 @@ val appModule =
         single {
             HttpClient {
                 install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
-                // Resolving a Bandcamp album or track can take several seconds.
+                // Resolving an album or track can take several seconds.
                 install(HttpTimeout) { requestTimeoutMillis = 30_000 }
             }
         }

@@ -1,6 +1,6 @@
 package dev.markturnip.nomadplayer.domain
 
-/** A collection of tracks, e.g. a Bandcamp album. Tracks are only links until they are resolved. */
+/** A collection of tracks, e.g. a release with several tracks. Tracks are only links until they are resolved. */
 data class Album(
     val url: String,
     val title: String,
