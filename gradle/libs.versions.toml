@@ -1,11 +1,11 @@
 [versions]
 # Android SDK
-android-compileSdk = "36"
+android-compileSdk = "37"
 android-minSdk = "24"
 android-targetSdk = "36"
 
 # Plugins / toolchain
-agp = "9.0.1"
+agp = "9.5.0"
 composeMultiplatform = "1.11.1"
 kotlin = "2.4.10"
 ktlint-gradle = "14.2.0"
